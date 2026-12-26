@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
 from inspectiq.pipeline import Inspector            # noqa: E402
 from inspectiq.viz import overlay                   # noqa: E402
+from inspectiq.cli import WEIGHTS_SHA256, WEIGHTS_URL, _download, _sha256   # noqa: E402
 
 RUNS = Path(os.environ.get("INSPECTIQ_RUNS", ROOT / "runs"))
 WEIGHTS = os.environ.get("INSPECTIQ_WEIGHTS", str(ROOT / "weights/wide_resnet50.pth"))
@@ -39,6 +40,19 @@ div.masthead .title { font-family:'Archivo','Arial Narrow',sans-serif; font-stre
 
 st.markdown('<div class="masthead"><div class="title">InspectIQ</div><span>Unsupervised PCB defect detection and localisation</span></div>', unsafe_allow_html=True)
 
+@st.cache_resource(show_spinner="First start: downloading the pretrained WideResNet-50 weights (275 MB)…")
+def ensure_weights(path: str):
+    """Fetch and verify the backbone weights once per server process (a fresh cloud container has none)."""
+    w = Path(path)
+    if w.exists() and _sha256(w) == WEIGHTS_SHA256:
+        return True
+    w.unlink(missing_ok=True)
+    _download(WEIGHTS_URL, w)
+    if _sha256(w) != WEIGHTS_SHA256:
+        w.unlink(missing_ok=True)
+        raise RuntimeError("Downloaded weights failed the checksum")
+    return True
+
 def available_runs(include_ablations):
     found = {}
     for p in sorted(RUNS.glob("*/model.pt")):
@@ -65,9 +79,12 @@ with st.sidebar:
     names = list(runs)
     default = names.index("patchcore") if "patchcore" in names else 0
     run_name = st.selectbox("Model", names, index=default, format_func=lambda n: LABELS.get(n, n))
-    if not Path(WEIGHTS).exists() and run_name != "autoencoder":
-        st.error(f"Pretrained weights missing at `{WEIGHTS}`. Run `inspectiq fetch`.")
-        st.stop()
+    if run_name != "autoencoder":
+        try:
+            ensure_weights(WEIGHTS)
+        except Exception as e:
+            st.error(f"Could not obtain the pretrained weights ({e}). Check the connection, or run `inspectiq fetch`.")
+            st.stop()
     insp = load_model(str(runs[run_name]))
     scale = st.slider("Decision threshold (× calibrated)", 0.5, 2.0, 1.0, 0.05,
                       help="1.0 is the 95th percentile of held-out normal scores. Raise it to cut false alarms; lower it to catch more.")

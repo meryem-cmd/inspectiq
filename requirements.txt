@@ -1,14 +1,15 @@
-# Versions the results in this repository were produced with (Python 3.12, CPU)
-torch==2.5.1
+# Used by Streamlit Community Cloud and `pip install -r requirements.txt`.
+# CPU-only PyTorch (the default Linux wheel drags in multi-GB CUDA libraries).
+# Use Python 3.11 (torch 2.5.1 has no Python 3.13 wheel).
+# If the +cpu pin fails to resolve on your platform, replace the next two lines with `torch==2.5.1`.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+streamlit>=1.40
 numpy
 scipy
 scikit-learn
 pillow
 pyyaml
 matplotlib
-reportlab
 faiss-cpu
-streamlit
-onnx
-onnxruntime
-pytest
+# For development (tests, ONNX export, PDF report) use: pip install -e ".[dev]"

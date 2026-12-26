@@ -62,6 +62,10 @@ CPU latency (1 thread, 224×224, batch 1, measured by `inspectiq benchmark`; no 
 
 The ONNX feature extractor matches PyTorch to 3.4e-5 (max abs difference).
 
+## Free hosting
+
+The dashboard can be hosted for free on Streamlit Community Cloud; see [docs/DEPLOY.md](docs/DEPLOY.md). Live demo: _add your link here after deploying_.
+
 ## Repository layout
 
 ```
