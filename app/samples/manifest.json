@@ -1,0 +1,140 @@
+[
+ {
+  "file": "deeppcb_normal_1.png",
+  "label": 0,
+  "source": "group20085/20085/20085299_test.jpg",
+  "box": [
+   0,
+   480,
+   160,
+   640
+  ]
+ },
+ {
+  "file": "deeppcb_normal_2.png",
+  "label": 0,
+  "source": "group20085/20085/20085308_test.jpg",
+  "box": [
+   0,
+   0,
+   160,
+   160
+  ]
+ },
+ {
+  "file": "deeppcb_normal_3.png",
+  "label": 0,
+  "source": "group44000/44000/44000027_test.jpg",
+  "box": [
+   0,
+   320,
+   160,
+   480
+  ]
+ },
+ {
+  "file": "deeppcb_normal_4.png",
+  "label": 0,
+  "source": "group00041/00041/00041208_test.jpg",
+  "box": [
+   320,
+   0,
+   480,
+   160
+  ]
+ },
+ {
+  "file": "deeppcb_normal_5.png",
+  "label": 0,
+  "source": "group20085/20085/20085296_test.jpg",
+  "box": [
+   480,
+   320,
+   640,
+   480
+  ]
+ },
+ {
+  "file": "deeppcb_normal_6.png",
+  "label": 0,
+  "source": "group12100/12100/12100059_test.jpg",
+  "box": [
+   320,
+   480,
+   480,
+   640
+  ]
+ },
+ {
+  "file": "deeppcb_defect_1.png",
+  "label": 1,
+  "source": "group12000/12000/12000119_test.jpg",
+  "box": [
+   0,
+   160,
+   160,
+   320
+  ]
+ },
+ {
+  "file": "deeppcb_defect_2.png",
+  "label": 1,
+  "source": "group13000/13000/13000198_test.jpg",
+  "box": [
+   320,
+   160,
+   480,
+   320
+  ]
+ },
+ {
+  "file": "deeppcb_defect_3.png",
+  "label": 1,
+  "source": "group90100/90100/90100005_test.jpg",
+  "box": [
+   320,
+   0,
+   480,
+   160
+  ]
+ },
+ {
+  "file": "deeppcb_defect_4.png",
+  "label": 1,
+  "source": "group90100/90100/90100024_test.jpg",
+  "box": [
+   160,
+   480,
+   320,
+   640
+  ]
+ },
+ {
+  "file": "deeppcb_defect_5.png",
+  "label": 1,
+  "source": "group44000/44000/44000039_test.jpg",
+  "box": [
+   320,
+   320,
+   480,
+   480
+  ]
+ },
+ {
+  "file": "deeppcb_defect_6.png",
+  "label": 1,
+  "source": "group12100/12100/12100017_test.jpg",
+  "box": [
+   0,
+   160,
+   160,
+   320
+  ]
+ },
+ {
+  "file": "deeppcb_full_board.png",
+  "label": 1,
+  "source": "group13000/13000/13000201_test.jpg",
+  "box": null
+ }
+]

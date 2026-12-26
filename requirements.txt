@@ -1,0 +1,14 @@
+# Versions the results in this repository were produced with (Python 3.12, CPU)
+torch==2.5.1
+numpy
+scipy
+scikit-learn
+pillow
+pyyaml
+matplotlib
+reportlab
+faiss-cpu
+streamlit
+onnx
+onnxruntime
+pytest

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inspectiq"
+version = "1.0.0"
+description = "Unsupervised PCB defect detection and localisation (PatchCore, PaDiM, autoencoder)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["torch>=2.2", "numpy", "scipy", "scikit-learn", "pillow", "pyyaml", "matplotlib", "reportlab", "faiss-cpu"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40"]
+onnx = ["onnx", "onnxruntime"]
+dev = ["pytest", "streamlit>=1.40", "onnx", "onnxruntime"]
+
+[project.scripts]
+inspectiq = "inspectiq.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["inspectiq*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

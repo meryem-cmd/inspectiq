@@ -1,0 +1,4 @@
+Third-party material (not included in this repository; downloaded by `inspectiq fetch`):
+- DeepPCB dataset (Tang et al., 2019), MIT licence: https://github.com/tangsanli5201/DeepPCB
+- WideResNet-50-2 ImageNet weights, released with pytorch-image-models (timm), Apache-2.0.
+Algorithms implemented from the papers: PatchCore (Roth et al., CVPR 2022), PaDiM (Defard et al., 2021).

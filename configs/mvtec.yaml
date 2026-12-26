@@ -1,0 +1,2 @@
+data: {name: mvtec, root: data/mvtec, category: transistor, n_train: 0, n_calib: 0, n_test_per_class: 0}
+model: {name: patchcore, coreset_ratio: 0.1}
