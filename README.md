@@ -2,8 +2,8 @@
 
 Unsupervised PCB defect detection and localisation: **PatchCore**, **PaDiM** and a **convolutional autoencoder** baseline in PyTorch, with a shared evaluation protocol, experiment tracking, ONNX export, a CLI and a Streamlit dashboard.
 
-![dashboard](<img width="943" height="433" alt="image" src="https://github.com/user-attachments/assets/3b8bfe3c-131e-4ce5-b207-02076bb75c46" />
-)
+<img width="943" height="433" alt="image" src="https://github.com/user-attachments/assets/bf33a060-600a-4604-8795-b7e29371f15f" />
+
 
 
 
