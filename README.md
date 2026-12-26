@@ -80,15 +80,3 @@ docs/                InspectIQ_Report.pdf  TECHNICAL.md  figures/  dashboard.png
 * The dataset authors state that they added artificial defects to the test images by hand, so many defects here are synthetic.
 * Sensitivity check on real tiles (`scripts/color_shift_check.py`): changing only the colours of 40 normal tiles raised PatchCore's false-alarm rate from 12% to 68–85%. This is a perturbation test, not an evaluation on photographs. A 2× pixel-density change did not change the flagged fraction on one board (12% vs 11%).
 * Unsupervised methods learn one board design in one imaging setup. To inspect a different board you fit a new model on normal images of that board.
-
-## Known limitations
-
-* No VisA/MVTec evaluation (see top). No backbone ablation; no GPU latency; single seed; small test set.
-* The DeepPCB tile protocol is ours, not the dataset's official benchmark.
-* Checkpoints reference the pretrained-weights file instead of embedding it.
-* Models were trained on DeepPCB tiles (near two-level grayscale scanner images, not photographs); the dashboard will score any image but results on photographs are unvalidated.
-* PatchCore evaluation used float16-cached features; reloading the checkpoint changes scores by about 0.003 (threshold is 44).
-* Ablation runs keep metrics and galleries but not checkpoints (the 5% and 1% banks are prefixes of the 10% bank's greedy order and can be regenerated with `python -m inspectiq.experiments patchcore`).
-
-* The `Dockerfile` and the GitHub Actions workflow are provided but have not been run.
-* Next step: evaluate on VisA pcb1–pcb4 (real RGB photographs) and add a photo mode with fit-on-your-own-board.
