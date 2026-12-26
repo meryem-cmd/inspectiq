@@ -2,10 +2,10 @@
 
 Unsupervised PCB defect detection and localisation: **PatchCore**, **PaDiM** and a **convolutional autoencoder** baseline in PyTorch, with a shared evaluation protocol, experiment tracking, ONNX export, a CLI and a Streamlit dashboard.
 
-![dashboard](docs/dashboard.png)
+![dashboard](<img width="943" height="433" alt="image" src="https://github.com/user-attachments/assets/3b8bfe3c-131e-4ce5-b207-02076bb75c46" />
+)
 
-> **Read this first: what was and was not evaluated.**
-> The project proposal named **VisA (pcb1–pcb4)** and MVTec AD. They could not be downloaded where the experiments were run, so **there are no VisA or MVTec results here**. All numbers below are on **DeepPCB** (a different dataset) with a tile-based protocol described in [docs/TECHNICAL.md](docs/TECHNICAL.md). They are not comparable with published VisA/MVTec figures. The VisA and MVTec loaders and configs exist (`configs/visa_pcb*.yaml`, `configs/mvtec.yaml`) and are unit-tested against a *synthetic* directory with VisA's layout, but have **never been run on real VisA data**.
+
 
 ## Quick start
 
